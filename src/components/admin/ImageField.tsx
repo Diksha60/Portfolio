@@ -2,18 +2,9 @@
 
 import { ImageUp, Loader2, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
+import { uploadImage } from "@/lib/api/uploads";
 import { cn } from "@/lib/utils";
 import { useFormResult } from "./AdminForm";
-
-export async function uploadImage(file: File, folder = "uploads"): Promise<string> {
-  const body = new FormData();
-  body.append("file", file);
-  body.append("folder", folder);
-  const res = await fetch("/api/admin/upload", { method: "POST", body });
-  const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-  if (!res.ok || !json.url) throw new Error(json.error ?? "Upload failed.");
-  return json.url;
-}
 
 /** URL + alt text with optional upload. Submits as `${name}.url` and `${name}.alt`. */
 export function ImageField({
