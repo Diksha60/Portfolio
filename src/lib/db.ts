@@ -1,5 +1,6 @@
 import "server-only";
 import mongoose from "mongoose";
+import { env } from "@/config/env";
 
 type Cached = { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null };
 
@@ -10,11 +11,9 @@ globalForMongoose.__mongoose = cached;
 /** Reuses one connection across hot reloads and serverless invocations. */
 export async function connectDB(): Promise<typeof mongoose> {
   if (cached.conn) return cached.conn;
-  const uri = process.env.MONGODB_URI;
-  if (!uri) throw new Error("MONGODB_URI is not set. Add it to .env.local.");
   if (!cached.promise) {
     mongoose.set("strictQuery", true);
-    cached.promise = mongoose.connect(uri, {
+    cached.promise = mongoose.connect(env.MONGODB_URI, {
       bufferCommands: false,
       maxPoolSize: 10,
       serverSelectionTimeoutMS: 8000,

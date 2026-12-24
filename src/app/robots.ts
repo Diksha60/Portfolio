@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { IS_INDEXABLE, SITE_URL, absoluteUrl } from "@/lib/site";
+import { IS_INDEXABLE } from "@/config/indexing";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 /** Production allows crawling (except admin/API). Every other deployment blocks everything. */
 export default function robots(): MetadataRoute.Robots {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
-import { IS_INDEXABLE, SITE_URL } from "@/lib/site";
+import { IS_INDEXABLE } from "@/config/indexing";
+import { SITE_URL } from "@/lib/site";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import "./globals.css";

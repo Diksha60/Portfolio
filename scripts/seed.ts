@@ -10,6 +10,7 @@
  */
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
+import { parseEnv, seedEnvSchema } from "../src/config/env.schema";
 import { Admin } from "../src/models/Admin";
 import { Profile } from "../src/models/Profile";
 import { Project } from "../src/models/Project";
@@ -23,12 +24,7 @@ import { readingTime } from "../src/lib/utils";
 
 const adminOnly = process.argv.includes("--admin-only");
 
-async function seedAdmin() {
-  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD ?? "";
-  if (!email || password.length < 12) {
-    throw new Error("Set ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters before seeding.");
-  }
+async function seedAdmin(email: string, password: string) {
   const passwordHash = await bcrypt.hash(password, 12);
   await Admin.findOneAndUpdate({ email }, { email, passwordHash }, { upsert: true });
   console.log(`✓ Admin account ready: ${email}`);
@@ -224,11 +220,10 @@ export function greet(name: string) {
 }
 
 async function main() {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) throw new Error("MONGODB_URI is not set.");
-  await mongoose.connect(uri);
+  const env = parseEnv(seedEnvSchema);
+  await mongoose.connect(env.MONGODB_URI);
   await Promise.all([Admin, Profile, Project, Experience, Blog, Category, Skill, Education, Certification].map((m) => m.syncIndexes()));
-  await seedAdmin();
+  await seedAdmin(env.ADMIN_EMAIL, env.ADMIN_PASSWORD);
   if (!adminOnly) await seedContent();
   await mongoose.disconnect();
 }

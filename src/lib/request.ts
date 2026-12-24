@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
+import { env } from "@/config/env";
 
 export async function getClientIp(): Promise<string> {
   const h = await headers();
@@ -11,7 +12,7 @@ export async function getClientIp(): Promise<string> {
 /** One-way hash so raw IPs are never stored. */
 export function hashIp(ip: string): string {
   return createHash("sha256")
-    .update(`${ip}:${process.env.AUTH_SECRET ?? ""}`)
+    .update(`${ip}:${env.AUTH_SECRET}`)
     .digest("hex")
     .slice(0, 32);
 }
