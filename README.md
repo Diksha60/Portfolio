@@ -21,7 +21,7 @@ npm run dev                         # http://localhost:3000  ·  admin at /admin
 | `npm run dev` | Development server |
 | `npm run build` / `npm start` | Production build / server (needs the database reachable at build time) |
 | `npm run lint` · `npm run typecheck` | ESLint · `tsc --noEmit` |
-| `npm run seed` | Creates/updates the admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD`; adds placeholder content **only if no profile exists** |
+| `npm run seed` | Creates/updates the admin from `ADMIN_USERNAME`/`ADMIN_PASSWORD`; adds placeholder content **only if no profile exists** |
 | `npm run seed -- --admin-only` | Only (re)sets the admin account, e.g. to change the password |
 
 ### Environment variables
@@ -31,7 +31,7 @@ npm run dev                         # http://localhost:3000  ·  admin at /admin
 | `MONGODB_URI` | yes | Atlas or local connection string |
 | `AUTH_SECRET` | yes | ≥ 32 random chars: `openssl rand -base64 48` |
 | `NEXT_PUBLIC_SITE_URL` | yes | Your primary domain, e.g. `https://yourname.com.np`. Drives canonical URLs, sitemap, Open Graph |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | for seeding | Password ≥ 12 chars. Only read by `npm run seed` |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | for seeding | Password ≥ 12 chars. Only read by `npm run seed` |
 | `BLOB_READ_WRITE_TOKEN` | for uploads in production | Set automatically when you add Vercel Blob storage |
 | `ALLOW_INDEXING` | only off-Vercel | Set `true` on the production host if not deploying to Vercel |
 
@@ -43,7 +43,7 @@ npm run dev                         # http://localhost:3000  ·  admin at /admin
 2. **Import the repo** in Vercel. Add `MONGODB_URI`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL=https://yourname.com.np`.
 3. **Storage → Blob → Create** and connect it to the project (adds `BLOB_READ_WRITE_TOKEN`).
 4. **Seed once** from your machine against the production DB:
-   `MONGODB_URI="<atlas-uri>" ADMIN_EMAIL=… ADMIN_PASSWORD=… npx tsx scripts/seed.ts`
+   `MONGODB_URI="<atlas-uri>" ADMIN_USERNAME=… ADMIN_PASSWORD=… npx tsx scripts/seed.ts`
 5. **Domain:** Vercel → *Settings → Domains* → add `yourname.com.np` and `www.yourname.com.np`, set `www` to redirect to the apex (or the reverse; just match `NEXT_PUBLIC_SITE_URL`). Then add the DNS records Vercel shows you at your `.com.np` DNS host (`A 76.76.21.21` for the apex, `CNAME cname.vercel-dns.com` for `www`).
    - `.com.np` domains are registered free through Mercantile (register.com.np) and point to nameservers you choose, so set the records wherever that domain's DNS is hosted (e.g. Cloudflare), or point its nameservers at Vercel's.
 6. **Search Console:** after DNS resolves, add the domain property and submit `https://yourname.com.np/sitemap.xml`.
