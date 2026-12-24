@@ -9,11 +9,9 @@ export function LatestArticles({ posts }: { posts: PostCard[] }) {
   if (!posts.length) return null;
   const [lead, ...rest] = posts;
   return (
-    <section aria-labelledby="writing-title" className="border-t border-rule py-24 md:py-32">
+    <section data-tone="plum" aria-labelledby="writing-title" className="on-tone py-20 md:py-28">
       <Container>
         <SectionHeader
-          index="05"
-          label="Writing"
           title="Notes from the work"
           id="writing-title"
           aside={<ArrowLink href="/blog">All articles</ArrowLink>}

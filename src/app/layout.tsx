@@ -23,10 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f8f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#111214" },
-  ],
+  // theme-color is set by ThemeScript, so it follows the chosen theme and not only the OS.
   width: "device-width",
   initialScale: 1,
 };

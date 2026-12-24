@@ -16,15 +16,12 @@ export default function NotFound() {
       <SiteHeader />
       <main id="main">
         <Container className="grid min-h-[60vh] gap-10 py-24 md:grid-cols-12">
-          <p className="eyebrow md:col-span-3">
-            <span className="text-accent">Error 404</span> — Not found
-          </p>
-          <div className="md:col-span-9">
+          <div className="md:col-span-10">
             <h1 className="font-display text-display-lg font-normal text-ink">
-              This page isn&apos;t in <em className="text-accent">the notes.</em>
+              Hmm, this page <em className="text-accent">wandered off.</em>
             </h1>
             <p className="mt-8 max-w-[48ch] text-lg text-muted">
-              The link may be out of date, or the page has moved. These are good places to pick up from:
+              The link may be old, or the page has moved (that&apos;s a 404). Any of these will get you back on track:
             </p>
             <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
               <li>
@@ -36,7 +33,7 @@ export default function NotFound() {
                 ["/contact", "Contact"],
               ].map(([href, label]) => (
                 <li key={href}>
-                  <Link href={href} className="link-underline text-sm text-ink hover:text-accent">
+                  <Link href={href} className="link-underline text-base text-ink hover:text-accent">
                     {label}
                   </Link>
                 </li>

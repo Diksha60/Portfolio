@@ -22,10 +22,10 @@ export function CopyEmail({ email, className }: { email: string; className?: str
       aria-label={copied ? "Email address copied" : `Copy email address ${email}`}
     >
       <span className="link-underline">{email}</span>
-      <span className="grid size-8 place-items-center rounded-full border border-current/30 transition-colors group-hover:border-current">
+      <span className="grid size-10 place-items-center rounded-full border border-current/50 transition-colors group-hover:border-current">
         {copied ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
       </span>
-      <span role="status" aria-live="polite" className="font-mono text-xs opacity-70">
+      <span role="status" aria-live="polite" className="text-sm">
         {copied ? "Copied" : ""}
       </span>
     </button>

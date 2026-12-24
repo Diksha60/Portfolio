@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { cn } from "@/lib/utils";
 
 const control =
-  "w-full rounded-sm border border-rule bg-paper px-3 py-2.5 text-[0.95rem] text-ink placeholder:text-muted/80 transition-colors focus:border-ink focus:outline-none aria-[invalid=true]:border-accent";
+  "w-full rounded-xl border border-rule-strong bg-paper px-4 py-3 text-base text-ink placeholder:text-muted transition-colors focus:border-tone focus:outline-2 focus:outline-offset-0 focus:outline-tone aria-[invalid=true]:border-danger";
 
 type Common = { label: string; name: string; error?: string[]; hint?: ReactNode; className?: string };
 
@@ -14,11 +14,11 @@ function Wrapper({ label, name, error, hint, className, children }: Common & { c
       </label>
       {children}
       {error?.length ? (
-        <p id={`${name}-error`} className="text-xs text-accent">
+        <p id={`${name}-error`} className="text-sm font-medium text-danger">
           {error[0]}
         </p>
       ) : hint ? (
-        <p id={`${name}-hint`} className="text-xs text-muted">
+        <p id={`${name}-hint`} className="text-sm text-muted">
           {hint}
         </p>
       ) : null}

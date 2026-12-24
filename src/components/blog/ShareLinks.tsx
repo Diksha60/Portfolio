@@ -13,15 +13,15 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
   ];
   return (
     <div>
-      <p className="eyebrow mb-3">Share</p>
-      <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <p className="eyebrow mb-3">Share this</p>
+      <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
         {links.map((l) => (
           <li key={l.label}>
             <a
               href={l.href}
               target={l.label === "Email" ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="link-underline text-ink-soft hover:text-accent"
+              className="link-underline text-ink-soft hover:text-tone"
               aria-label={`Share on ${l.label}`}
             >
               {l.label}
@@ -40,7 +40,7 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
                 /* clipboard blocked */
               }
             }}
-            className="inline-flex items-center gap-1.5 text-ink-soft hover:text-accent"
+            className="inline-flex items-center gap-1.5 text-ink-soft hover:text-tone"
           >
             {copied ? <Check aria-hidden className="size-3.5" /> : <Link2 aria-hidden className="size-3.5" />}
             <span aria-live="polite">{copied ? "Copied" : "Copy link"}</span>

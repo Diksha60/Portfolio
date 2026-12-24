@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { getExperience } from "@/services/experience";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ExperienceLedger } from "@/components/sections/ExperienceLedger";
 import { EmptyNote } from "@/components/ui/Placeholder";
 import { ArrowLink } from "@/components/ui/ArrowLink";
@@ -23,21 +22,22 @@ const CRUMBS = [
 export default async function ExperiencePage() {
   const items = await getExperience();
   return (
-    <Container className="pt-10 md:pt-14">
+    <>
       <JsonLd graph={[breadcrumbJsonLd(CRUMBS)]} />
-      <Breadcrumbs items={CRUMBS} />
-      <SectionHeader
-        as="h1"
-        label="Work history"
+      <PageHeader
+        tone="leaf"
+        crumbs={CRUMBS}
         title="Experience"
-        className="mt-10 mb-14 md:mb-20"
+        intro="Where I've worked, what I did there, and the tools I used along the way."
         aside={<ArrowLink href="/about#education">Education &amp; certifications</ArrowLink>}
       />
-      {items.length ? (
-        <ExperienceLedger items={items} detailed headingLevel="h2" />
-      ) : (
-        <EmptyNote>No experience entries yet. Add them in Admin → Experience.</EmptyNote>
-      )}
-    </Container>
+      <Container className="pt-14 md:pt-20">
+        {items.length ? (
+          <ExperienceLedger items={items} detailed headingLevel="h2" />
+        ) : (
+          <EmptyNote>No experience entries yet. Add them in Admin → Experience.</EmptyNote>
+        )}
+      </Container>
+    </>
   );
 }

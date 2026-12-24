@@ -7,11 +7,9 @@ import { ExperienceLedger } from "./ExperienceLedger";
 export function ExperiencePreview({ items }: { items: ExperienceDTO[] }) {
   if (!items.length) return null;
   return (
-    <section aria-labelledby="exp-title" className="border-t border-rule py-24 md:py-32">
+    <section aria-labelledby="exp-title" className="pb-20 md:pb-28">
       <Container>
         <SectionHeader
-          index="04"
-          label="Experience"
           title="Where I've worked"
           id="exp-title"
           aside={<ArrowLink href="/experience">Full history</ArrowLink>}

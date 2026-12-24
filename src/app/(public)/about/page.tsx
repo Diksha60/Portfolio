@@ -4,15 +4,16 @@ import { getCertifications, getEducation, getSkills } from "@/services/about";
 import { getExperience } from "@/services/experience";
 import { buildMetadata, breadcrumbJsonLd, profilePageJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { Img } from "@/components/ui/Img";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Prose } from "@/components/blog/Prose";
 import { SkillGlossary } from "@/components/sections/Expertise";
 import { ExperienceLedger } from "@/components/sections/ExperienceLedger";
+import { PrincipleStrip } from "@/components/sections/AboutPreview";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,11 +32,22 @@ const CRUMBS = [
   { name: "About", path: "/about" },
 ];
 
-function Chapter({ n, label, id, children }: { n: string; label: string; id?: string; children: React.ReactNode }) {
+function Chapter({
+  label,
+  id,
+  children,
+}: {
+  label: string;
+  id?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <Reveal as="section" className="grid gap-5 border-t border-rule py-14 md:grid-cols-12 md:gap-8 md:py-20">
-      <h2 id={id} className="eyebrow pt-1.5 md:col-span-3">
-        <span className="text-accent">§{n}</span> — {label}
+    <Reveal
+      as="section"
+      className="border-rule grid gap-6 border-t py-12 first:border-t-0 md:grid-cols-12 md:gap-8 md:py-16"
+    >
+      <h2 id={id} className="font-display text-display-sm text-ink md:col-span-3">
+        {label}
       </h2>
       <div className="md:col-span-9">{children}</div>
     </Reveal>
@@ -51,86 +63,75 @@ export default async function AboutPage() {
     getExperience(),
   ]);
   const { about } = profile;
-  let n = 0;
-  const next = () => String(++n).padStart(2, "0");
 
   return (
     <>
       <JsonLd graph={[profilePageJsonLd(profile), breadcrumbJsonLd(CRUMBS)]} />
-      <Container className="pt-10 md:pt-14">
-        <Breadcrumbs items={CRUMBS} />
-
-        <header className="mt-10 grid gap-10 pb-16 md:grid-cols-12 md:gap-8 md:pb-24">
-          <div className="md:col-span-8">
-            <p className="eyebrow">About</p>
-            <h1 className="mt-6 font-display text-display-lg font-normal text-ink">
-              {profile.name}
-              <span className="block text-muted italic">{profile.designation}</span>
-            </h1>
-            {about.introduction ? (
-              <Prose source={about.introduction} className="mt-10 max-w-[60ch] !text-xl !leading-relaxed text-ink" />
-            ) : null}
-          </div>
-          {profile.avatar?.url ? (
-            <div className="md:col-span-3 md:col-start-10">
-              <div className="relative aspect-[4/5] overflow-hidden border border-rule bg-surface">
-                <Img
-                  src={profile.avatar.url}
-                  alt={profile.avatar.alt || `Portrait of ${profile.name}`}
-                  fill
-                  preload
-                  sizes="(min-width: 768px) 25vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <p className="mt-3 font-mono text-xs text-muted">{profile.location}</p>
+      <PageHeader
+        tone="sun"
+        crumbs={CRUMBS}
+        title={
+          <>
+            {profile.name}
+            <span className="text-display-sm text-tone mt-2 block italic">
+              {profile.designation}
+            </span>
+          </>
+        }
+        intro={
+          about.introduction ? (
+            <Prose source={about.introduction} className="text-xl! leading-relaxed!" />
+          ) : null
+        }
+        aside={
+          profile.avatar?.url ? (
+            <div className="bg-surface relative aspect-[4/5] max-w-xs overflow-hidden rounded-[2rem]">
+              <Img
+                src={profile.avatar.url}
+                alt={profile.avatar.alt || `Portrait of ${profile.name}`}
+                fill
+                preload
+                sizes="(min-width: 768px) 25vw, 320px"
+                className="object-cover"
+              />
             </div>
-          ) : null}
-        </header>
-
+          ) : null
+        }
+      />
+      <Container className="pt-4 md:pt-8">
         {about.background ? (
-          <Chapter n={next()} label="Background">
+          <Chapter label="Background">
             <Prose source={about.background} className="max-w-[65ch]" />
           </Chapter>
         ) : null}
 
         {about.philosophy || profile.principles.length ? (
-          <Chapter n={next()} label="How I build">
+          <Chapter label="How I build">
             <Prose source={about.philosophy} className="max-w-[65ch]" />
-            {profile.principles.length ? (
-              <ol className="mt-10 grid gap-8 sm:grid-cols-2">
-                {profile.principles.map((p, i) => (
-                  <li key={p.title} className="border-t border-rule pt-5">
-                    <span className="font-mono text-xs text-accent">0{i + 1}</span>
-                    <h3 className="mt-3 font-semibold text-ink">{p.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.body}</p>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
+            <PrincipleStrip items={profile.principles} className="mt-10" />
           </Chapter>
         ) : null}
 
         {about.journey ? (
-          <Chapter n={next()} label="The journey">
+          <Chapter label="The journey">
             <Prose source={about.journey} className="max-w-[65ch]" />
           </Chapter>
         ) : null}
 
         {about.interests ? (
-          <Chapter n={next()} label="Technical interests">
+          <Chapter label="What I'm curious about">
             <Prose source={about.interests} className="max-w-[65ch]" />
           </Chapter>
         ) : null}
 
         {skills.length ? (
-          <Chapter n={next()} label="Toolkit">
+          <Chapter label="What I work with">
             <SkillGlossary skills={skills} />
           </Chapter>
         ) : null}
 
         {experience.length ? (
-          <Chapter n={next()} label="Experience" id="experience">
+          <Chapter label="Experience" id="experience">
             <ExperienceLedger items={experience.slice(0, 4)} />
             <ArrowLink href="/experience" className="mt-8">
               Full experience
@@ -139,23 +140,25 @@ export default async function AboutPage() {
         ) : null}
 
         {education.length || certifications.length ? (
-          <Chapter n={next()} label="Education & credentials" id="education">
+          <Chapter label="Education &amp; certificates" id="education">
             <div className="grid gap-12 lg:grid-cols-2">
               {education.length ? (
                 <div>
-                  <h3 className="mb-4 text-sm font-semibold text-ink">Education</h3>
-                  <ul className="border-t border-rule">
+                  <h3 className="text-ink mb-4 text-lg font-semibold">Education</h3>
+                  <ul className="divide-rule divide-y">
                     {education.map((e) => (
-                      <li key={e.id} className="border-b border-rule py-5">
-                        <p className="font-mono text-xs text-muted">
+                      <li key={e.id} className="py-5 first:pt-0">
+                        <p className="text-muted text-sm">
                           {[e.startYear, e.endYear].filter(Boolean).join(" — ")}
                         </p>
-                        <p className="mt-1.5 font-medium text-ink">
+                        <p className="text-ink mt-1.5 font-medium">
                           {e.qualification}
                           {e.field ? `, ${e.field}` : ""}
                         </p>
-                        <p className="text-sm text-muted">{e.institution}</p>
-                        {e.description ? <p className="mt-2 text-sm text-ink-soft">{e.description}</p> : null}
+                        <p className="text-muted text-base">{e.institution}</p>
+                        {e.description ? (
+                          <p className="text-ink-soft mt-2 text-sm">{e.description}</p>
+                        ) : null}
                       </li>
                     ))}
                   </ul>
@@ -163,25 +166,36 @@ export default async function AboutPage() {
               ) : null}
               {certifications.length ? (
                 <div>
-                  <h3 className="mb-4 text-sm font-semibold text-ink">Achievements &amp; certifications</h3>
-                  <ul className="border-t border-rule">
+                  <h3 className="text-ink mb-4 text-lg font-semibold">
+                    Achievements &amp; certifications
+                  </h3>
+                  <ul className="divide-rule divide-y">
                     {certifications.map((c) => (
-                      <li key={c.id} className="border-b border-rule py-5">
-                        <p className="font-mono text-xs text-muted">
-                          <span className="text-accent">{c.kind === "achievement" ? "Achievement" : "Certification"}</span>
-                          {c.date ? ` · ${formatDate(c.date)}` : ""}
+                      <li key={c.id} className="py-5 first:pt-0">
+                        <p className="text-muted text-sm">
+                          <span className="text-tone">
+                            {c.kind === "achievement" ? "Achievement" : "Certification"}
+                          </span>
+                          {c.date ? `, ${formatDate(c.date)}` : ""}
                         </p>
-                        <p className="mt-1.5 font-medium text-ink">
+                        <p className="text-ink mt-1.5 font-medium">
                           {c.credentialUrl ? (
-                            <a href={c.credentialUrl} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-accent">
+                            <a
+                              href={c.credentialUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="link-underline hover:text-tone"
+                            >
                               {c.name}
                             </a>
                           ) : (
                             c.name
                           )}
                         </p>
-                        {c.issuer ? <p className="text-sm text-muted">{c.issuer}</p> : null}
-                        {c.description ? <p className="mt-2 text-sm text-ink-soft">{c.description}</p> : null}
+                        {c.issuer ? <p className="text-muted text-sm">{c.issuer}</p> : null}
+                        {c.description ? (
+                          <p className="text-ink-soft mt-2 text-sm">{c.description}</p>
+                        ) : null}
                       </li>
                     ))}
                   </ul>
@@ -192,7 +206,7 @@ export default async function AboutPage() {
         ) : null}
 
         {about.personal ? (
-          <Chapter n={next()} label="Away from the desk">
+          <Chapter label="Away from the desk">
             <Prose source={about.personal} className="max-w-[65ch]" />
           </Chapter>
         ) : null}

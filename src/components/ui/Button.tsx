@@ -8,15 +8,15 @@ type Size = "sm" | "md" | "lg";
 const base =
   "inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-accent hover:text-on-accent",
+  primary: "bg-button bg-accent text-on-accent hover:bg-ink hover:text-paper",
   outline: "border border-rule-strong text-ink hover:border-ink",
   ghost: "text-ink hover:bg-surface",
-  danger: "border border-accent/40 text-accent hover:bg-accent hover:text-on-accent",
+  danger: "border border-danger/50 text-danger hover:bg-danger hover:text-paper",
 };
 const sizes: Record<Size, string> = {
-  sm: "h-8 px-3 text-xs rounded-sm",
-  md: "h-10 px-4 text-sm rounded-sm",
-  lg: "h-12 px-6 text-[0.95rem] rounded-sm",
+  sm: "h-8 px-3 text-xs rounded-full",
+  md: "h-10 px-5 text-sm rounded-full",
+  lg: "h-12 px-7 text-base rounded-full",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {

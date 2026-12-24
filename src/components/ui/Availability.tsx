@@ -7,16 +7,28 @@ const LABELS: Record<A, string> = {
   unavailable: "Not taking new work",
 };
 
-export function AvailabilityBadge({ status, note, className }: { status: A; note?: string; className?: string }) {
+export function AvailabilityBadge({
+  status,
+  note,
+  className,
+  inherit = false,
+}: {
+  status: A;
+  note?: string;
+  className?: string;
+  /** Use the surrounding text colour for the dot, for strongly coloured backgrounds. */
+  inherit?: boolean;
+}) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-baseline gap-2.5", className)}>
       <span
         aria-hidden
         className={cn(
-          "size-2 shrink-0 rounded-full",
-          status === "available" && "animate-pulse-dot bg-accent",
-          status === "limited" && "bg-accent/60",
-          status === "unavailable" && "bg-muted",
+          "size-2.5 shrink-0 rounded-full bg-current",
+          status === "available" && "animate-pulse-dot",
+          !inherit && status === "available" && "text-leaf",
+          !inherit && status === "limited" && "text-sun",
+          !inherit && status === "unavailable" && "text-muted",
         )}
       />
       <span>

@@ -20,7 +20,7 @@ export function ArrowLink({
   const isExternal = external ?? /^https?:\/\//.test(href);
   const Icon = isExternal ? ArrowUpRight : ArrowRight;
   const cls = cn(
-    "group inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent",
+    "group inline-flex items-center gap-1.5 text-base font-medium text-ink transition-colors hover:text-tone",
     className,
   );
   const inner = (

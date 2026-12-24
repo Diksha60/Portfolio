@@ -10,12 +10,45 @@
   --ink-soft: #3a3b3f;
   --muted: #6b6a66;
   --rule: #dad8d1;
-  --rule-strong: #b9b6ac;
+  --rule-strong: #8a877d;
   --accent: #c63f16; /* vermilion — AA on paper */
   --accent-soft: #f3ddd3;
   --on-accent: #ffffff;
-  --selection: #f3c9b8;
-  --accent-inv: #ff6a3d; /* accent on inverted (ink) surfaces */
+  --accent-panel: #c63f16; /* large accent areas */
+  --on-accent-panel: #ffffff;
+  --selection: #ffdf8e;
+  --danger: #b3261e;
+
+  /* Colour families: a readable ink and a soft tint of each */
+  --sun-ink: #7a4b00;
+  --sun-tint: #ffdf8e;
+  --sky-ink: #2348b8;
+  --sky-tint: #d6e4ff;
+  --leaf-ink: #12633a;
+  --leaf-tint: #cdeed6;
+  --plum-ink: #8a2a7c;
+  --plum-tint: #f6dcf2;
+  --coral-ink: #a8330f;
+  --coral-tint: #ffd9cb;
+
+  /* Hero landscape: day here, night in .dark */
+  --hero: var(--sun-tint);
+  /* Gradients: each tint drifts towards a neighbouring hue */
+  --sun-to: #ffcba6;
+  --sky-to: #e4d8ff;
+  --leaf-to: #c4eaee;
+  --plum-to: #ffd8dc;
+  --coral-to: #ffe3b0;
+  --hero-gradient: linear-gradient(125deg in oklab, #ffe59c, #ffd08c 50%, #ffc2b0);
+  --panel-gradient: linear-gradient(120deg in oklab, #c63f16, #b32b4d 55%, #7f2a80);
+  --button-gradient: linear-gradient(100deg in oklab, #c63f16, #b62c4a);
+  --sky-gradient: linear-gradient(180deg in oklab, #b9d0ff, #ffe4d2 75%);
+  --orb-gradient: linear-gradient(160deg in oklab, #e0531f, #b62c4a);
+  --scene-sky: #d6e4ff;
+  --scene-orb: #c63f16;
+  --scene-orb-ink: #ffffff;
+  --scene-far: #2348b8;
+  --scene-near: #12633a;
   color-scheme: light;
 }
 
@@ -26,14 +59,53 @@
   --ink-soft: #c9c8c3;
   --muted: #8f8e89;
   --rule: #2a2b2f;
-  --rule-strong: #3d3e43;
+  --rule-strong: #696a71;
   --accent: #ff6a3d;
   --accent-soft: #3a1d14;
   --on-accent: #111214;
-  --selection: #5a2617;
-  --accent-inv: #b8380f;
+  --accent-panel: #a3380f; /* deeper than --accent, so a big area does not glare */
+  --on-accent-panel: #fff6f1;
+  --selection: #5a4413;
+  --danger: #ff8a80;
+
+  --sun-ink: #ffd06b;
+  --sun-tint: #3a2b0d;
+  --sky-ink: #9dbbff;
+  --sky-tint: #1b2a4d;
+  --leaf-ink: #86dca4;
+  --leaf-tint: #143522;
+  --plum-ink: #f0a6e4;
+  --plum-tint: #3d1f3b;
+  --coral-ink: #ff9b7a;
+  --coral-tint: #47211a;
+
+  --hero: #1b2242;
+  --sun-to: #4a2419;
+  --sky-to: #34255c;
+  --leaf-to: #123a47;
+  --plum-to: #521f33;
+  --coral-to: #4a3010;
+  --hero-gradient: linear-gradient(125deg in oklab, #141a38, #29245a 55%, #4f2452);
+  --panel-gradient: linear-gradient(120deg in oklab, #a3380f, #8c2546 55%, #57246a);
+  --button-gradient: linear-gradient(100deg in oklab, #ff6a3d, #ff9a6b);
+  --sky-gradient: linear-gradient(180deg in oklab, #0b1026, #46306e 75%);
+  --orb-gradient: linear-gradient(160deg in oklab, #fff0c4, #ffc98a);
+  --scene-sky: #0d1229;
+  --scene-orb: #ffdc94;
+  --scene-orb-ink: #1b2242;
+  --scene-far: #3a4f9e;
+  --scene-near: #17493a;
   color-scheme: dark;
 }
+
+/* `data-tone` picks the colour family for an element and everything inside it. */
+:root,
+[data-tone="coral"] { --tone: var(--coral-ink); --tone-tint: var(--coral-tint); --tone-gradient: linear-gradient(120deg in oklab, var(--coral-tint), var(--coral-to)); }
+[data-tone="sun"] { --tone: var(--sun-ink); --tone-tint: var(--sun-tint); --tone-gradient: linear-gradient(120deg in oklab, var(--sun-tint), var(--sun-to)); }
+[data-tone="sky"] { --tone: var(--sky-ink); --tone-tint: var(--sky-tint); --tone-gradient: linear-gradient(120deg in oklab, var(--sky-tint), var(--sky-to)); }
+[data-tone="leaf"] { --tone: var(--leaf-ink); --tone-tint: var(--leaf-tint); --tone-gradient: linear-gradient(120deg in oklab, var(--leaf-tint), var(--leaf-to)); }
+[data-tone="plum"] { --tone: var(--plum-ink); --tone-tint: var(--plum-tint); --tone-gradient: linear-gradient(120deg in oklab, var(--plum-tint), var(--plum-to)); }
+[data-tone="hero"] { --tone: var(--sun-ink); --tone-tint: var(--hero); --tone-gradient: var(--hero-gradient); }
 
 @theme inline {
   --color-paper: var(--paper);
@@ -46,7 +118,20 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
-  --color-accent-inv: var(--accent-inv);
+  --color-accent-panel: var(--accent-panel);
+  --color-on-accent-panel: var(--on-accent-panel);
+  --color-scene-sky: var(--scene-sky);
+  --color-scene-orb: var(--scene-orb);
+  --color-scene-orb-ink: var(--scene-orb-ink);
+  --color-scene-far: var(--scene-far);
+  --color-scene-near: var(--scene-near);
+  --color-danger: var(--danger);
+  --color-leaf: var(--leaf-ink);
+  --color-sun: var(--sun-ink);
+  --color-sky: var(--sky-ink);
+  --color-sky-tint: var(--sky-tint);
+  --color-tone: var(--tone);
+  --color-tone-tint: var(--tone-tint);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -83,9 +168,13 @@
     @apply bg-paper font-sans text-ink antialiased;
     font-feature-settings: "ss01", "cv11";
     overflow-x: clip;
+    caret-color: var(--accent);
+    accent-color: var(--accent);
+    scrollbar-color: var(--rule-strong) transparent;
   }
   ::selection {
     background: var(--selection);
+    color: var(--ink);
   }
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -104,9 +193,38 @@
 }
 
 @layer components {
-  /* Monospace margin-note label, e.g. "§02 — Selected work" */
+  /* Small label for a fact or a list, e.g. "Based in" */
   .eyebrow {
-    @apply font-mono text-[0.72rem] leading-none tracking-[0.08em] text-muted uppercase;
+    @apply text-sm leading-snug font-medium text-muted;
+  }
+  /* Tinted surface. Secondary text and rules shift with it so they stay readable. */
+  .on-tone {
+    --muted: var(--ink-soft);
+    --rule: color-mix(in srgb, var(--tone) 24%, var(--tone-tint));
+    --rule-strong: color-mix(in srgb, var(--tone) 55%, var(--tone-tint));
+    background-color: var(--tone-tint);
+    background-image: var(--tone-gradient);
+  }
+  .on-accent {
+    background-image: var(--panel-gradient);
+  }
+  .bg-button {
+    background-image: var(--button-gradient);
+  }
+  .bg-button:hover {
+    background-image: none;
+  }
+  .scene-sky {
+    background-image: var(--sky-gradient);
+  }
+  .scene-orb {
+    background-image: var(--orb-gradient);
+  }
+  .on-tone :focus-visible {
+    outline-color: var(--tone);
+  }
+  .on-accent :focus-visible {
+    outline-color: currentColor;
   }
   .rule {
     @apply border-rule;
@@ -114,20 +232,14 @@
   /* Animated underline used for inline links */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
+    background-size: 0% 2px;
     background-position: 0 100%;
     background-repeat: no-repeat;
     transition: background-size 0.35s var(--ease-out-quart);
   }
   .link-underline:hover,
   .link-underline:focus-visible {
-    background-size: 100% 1px;
-  }
-  .dotted-leader {
-    flex: 1;
-    min-width: 1rem;
-    border-bottom: 1px dotted var(--rule-strong);
-    transform: translateY(-0.3em);
+    background-size: 100% 2px;
   }
 }
 
@@ -145,7 +257,7 @@
   @apply mt-10 text-xl font-semibold tracking-tight text-ink;
 }
 .prose-notes a {
-  @apply text-ink underline decoration-accent decoration-1 underline-offset-4 transition-colors hover:text-accent;
+  @apply text-ink underline decoration-tone decoration-2 underline-offset-4 transition-colors hover:text-tone;
 }
 .prose-notes strong {
   @apply font-semibold text-ink;
@@ -161,10 +273,14 @@
   position: relative;
 }
 .prose-notes ul > li::before {
-  content: "–";
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  top: 0.68em;
+  border-radius: 999px;
   position: absolute;
   left: -1.1em;
-  color: var(--accent);
+  background: var(--tone);
 }
 .prose-notes ol {
   list-style: decimal;
@@ -176,19 +292,20 @@
   margin-top: 0.4em;
 }
 .prose-notes blockquote {
-  @apply border-l-2 border-accent pl-5 font-display text-2xl leading-snug text-ink italic;
+  @apply rounded-3xl bg-tone-tint px-7 py-6 font-display text-2xl leading-snug text-ink italic;
+  background-image: var(--tone-gradient);
 }
 .prose-notes hr {
   @apply my-12 border-rule;
 }
 .prose-notes img {
-  @apply my-8 w-full rounded-sm border border-rule;
+  @apply my-8 w-full rounded-2xl;
 }
 .prose-notes :not(pre) > code {
   @apply rounded-sm bg-surface px-1.5 py-0.5 font-mono text-[0.88em] text-ink;
 }
 .prose-notes pre {
-  @apply my-8 overflow-x-auto rounded-sm border border-rule bg-surface p-5 font-mono text-[0.88rem] leading-relaxed;
+  @apply my-8 overflow-x-auto rounded-2xl border border-rule bg-surface p-5 font-mono text-[0.88rem] leading-relaxed;
 }
 .prose-notes table {
   @apply my-8 block w-full overflow-x-auto text-left text-sm;
@@ -217,6 +334,13 @@
   }
 }
 
+/* Theme change: a short cross-fade of the whole page */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: var(--ease-out-quart);
+}
+
 /* ── Keyframes ───────────────────────────────────────────── */
 @theme {
   --animate-line-up: line-up 0.9s var(--ease-out-quart) both;
@@ -237,7 +361,7 @@
     to { opacity: 1; transform: none; }
   }
   @keyframes pulse-dot {
-    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
     70%, 100% { box-shadow: 0 0 0 8px transparent; }
   }
 }

@@ -4,6 +4,7 @@ import { Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useMemo, useState } from "react";
 import type { ProjectCard } from "@/types";
+import { toneFor } from "@/constants/tones";
 import { cn } from "@/lib/utils";
 import { ProjectGallery } from "./ProjectTile";
 
@@ -66,7 +67,7 @@ export function ProjectExplorer({ projects }: { projects: ProjectCard[] }) {
 
   return (
     <div>
-      <div className="grid gap-6 border-y border-rule py-6 lg:grid-cols-12 lg:items-center">
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <p id="cat-label" className="sr-only">
             Filter by category
@@ -78,11 +79,12 @@ export function ProjectExplorer({ projects }: { projects: ProjectCard[] }) {
                 <button
                   key={c || "all"}
                   type="button"
+                  data-tone={c ? toneFor(c) : "coral"}
                   aria-pressed={active}
                   onClick={() => setParam("category", c)}
                   className={cn(
-                    "rounded-full border px-3.5 py-1.5 text-sm transition-colors",
-                    active ? "border-ink bg-ink text-paper" : "border-rule text-ink-soft hover:border-ink",
+                    "min-h-11 rounded-full px-4 py-2 text-base transition-colors",
+                    active ? "bg-tone font-medium text-paper" : "bg-tone-tint text-tone hover:bg-tone hover:text-paper",
                   )}
                 >
                   {c || "All"}
@@ -94,13 +96,13 @@ export function ProjectExplorer({ projects }: { projects: ProjectCard[] }) {
         <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5">
           <label className="relative flex-1">
             <span className="sr-only">Search projects</span>
-            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted" />
             <input
               type="search"
               value={query}
               onChange={(e) => onSearch(e.target.value)}
               placeholder="Search projects"
-              className="h-10 w-full rounded-sm border border-rule bg-transparent pr-3 pl-9 text-sm placeholder:text-muted focus:border-ink focus:outline-none"
+              className="h-11 w-full rounded-full border border-rule-strong bg-transparent pr-4 pl-10 text-base placeholder:text-muted focus:border-tone focus:outline-2 focus:outline-offset-0 focus:outline-tone"
             />
           </label>
           <label className="sm:w-48">
@@ -108,7 +110,7 @@ export function ProjectExplorer({ projects }: { projects: ProjectCard[] }) {
             <select
               value={tech}
               onChange={(e) => setParam("tech", e.target.value)}
-              className="h-10 w-full rounded-sm border border-rule bg-paper px-3 text-sm text-ink focus:border-ink focus:outline-none"
+              className="h-11 w-full rounded-full border border-rule-strong bg-paper px-4 text-base text-ink focus:border-tone focus:outline-2 focus:outline-offset-0 focus:outline-tone"
             >
               <option value="">All technologies</option>
               {technologies.map((t) => (
@@ -121,7 +123,7 @@ export function ProjectExplorer({ projects }: { projects: ProjectCard[] }) {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between font-mono text-xs text-muted">
+      <div className="mt-6 flex items-center justify-between text-base text-muted">
         <p role="status" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "project" : "projects"}
         </p>
@@ -143,7 +145,7 @@ export function ProjectExplorer({ projects }: { projects: ProjectCard[] }) {
         {filtered.length ? (
           <ProjectGallery projects={filtered} />
         ) : (
-          <p className="py-24 text-center text-muted">Nothing matches those filters.</p>
+          <p className="py-24 text-center text-lg text-muted">Nothing matches that yet. Try another word, or clear the filters.</p>
         )}
       </div>
     </div>

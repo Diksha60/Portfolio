@@ -17,13 +17,13 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f8f8f5",
+          background: "#ffdf8e",
           color: "#16171a",
           padding: "72px 80px",
           fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, color: "#6b6a66", fontFamily: "monospace" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, color: "#3a3b3f", fontFamily: "monospace" }}>
           <span>{profile.designation.toUpperCase()}</span>
           <span>{profile.location.toUpperCase()}</span>
         </div>
