@@ -18,7 +18,7 @@ function initials(name: string) {
 export async function SiteHeader() {
   const profile = await getProfile();
   return (
-    <header className="sticky top-0 z-30 border-b border-rule/70 bg-paper/85 backdrop-blur-md supports-[backdrop-filter]:bg-paper/70">
+    <header className="sticky top-0 z-30 bg-paper">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-paper"
@@ -29,11 +29,11 @@ export async function SiteHeader() {
         <Link href="/" className="group flex items-center gap-3">
           <span
             aria-hidden
-            className="grid size-8 place-items-center rounded-full border border-ink font-mono text-[0.65rem] tracking-wider transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"
+            className="grid size-9 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent transition-transform duration-300 group-hover:-rotate-12"
           >
             {initials(profile.name)}
           </span>
-          <span className="sr-only text-sm font-medium tracking-tight sm:not-sr-only">{profile.name}</span>
+          <span className="sr-only text-base font-medium tracking-tight sm:not-sr-only">{profile.name}</span>
         </Link>
         <nav aria-label="Primary" className="hidden md:block">
           <Suspense fallback={<NavLinksStatic />}>

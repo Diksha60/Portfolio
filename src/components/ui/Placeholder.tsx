@@ -5,7 +5,7 @@ export function isPlaceholder(text: string | undefined | null): boolean {
 
 export function EmptyNote({ children }: { children: React.ReactNode }) {
   return (
-    <p className="border-l-2 border-accent/60 py-1 pl-4 font-mono text-xs leading-relaxed text-muted">
+    <p data-tone="sun" className="on-tone rounded-2xl px-6 py-5 text-base leading-relaxed text-ink-soft">
       {children}
     </p>
   );

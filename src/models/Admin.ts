@@ -2,7 +2,8 @@ import { Schema, model, models, type InferSchemaType, type Model } from "mongoos
 
 const adminSchema = new Schema(
   {
-    email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
+    /** Sign-in name. Stored in lower case, so signing in ignores case. */
+    username: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
     passwordHash: { type: String, required: true, select: false },
     lastLoginAt: { type: Date, default: null },
   },

@@ -10,24 +10,22 @@ import { ProjectIndex } from "@/components/projects/ProjectIndex";
 export function FeaturedWork({ projects }: { projects: ProjectCard[] }) {
   const [lead, ...rest] = projects;
   return (
-    <section aria-labelledby="work-title" className="border-t border-rule py-24 md:py-32">
+    <section aria-labelledby="work-title" className="pb-10 md:pb-14">
       <Container>
         <SectionHeader
-          index="02"
-          label="Selected work"
           title="Things I've built"
           id="work-title"
           aside={<ArrowLink href="/projects">All projects</ArrowLink>}
         />
-        <div className="mt-14 md:mt-20">
+        <div className="mt-10 md:mt-12">
           {lead ? (
             <>
               <Reveal>
                 <FeaturedProject project={lead} />
               </Reveal>
               {rest.length ? (
-                <div className="mt-20">
-                  <ProjectIndex projects={rest} startIndex={1} />
+                <div className="mt-3">
+                  <ProjectIndex projects={rest} />
                 </div>
               ) : null}
             </>

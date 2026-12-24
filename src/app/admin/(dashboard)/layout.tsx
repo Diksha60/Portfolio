@@ -11,7 +11,7 @@ export const instant = false;
 
 async function AdminIdentity() {
   const admin = await getCurrentAdmin();
-  return <p className="truncate font-mono text-xs text-muted">{admin?.email}</p>;
+  return <p className="truncate font-mono text-xs text-muted">{admin?.username}</p>;
 }
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {

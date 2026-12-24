@@ -1,7 +1,7 @@
 /**
  * Seeds the database.
  *
- *   npm run seed                 → creates/updates the admin from ADMIN_EMAIL / ADMIN_PASSWORD,
+ *   npm run seed                 → creates/updates the admin from ADMIN_USERNAME / ADMIN_PASSWORD,
  *                                  and adds placeholder content ONLY if the database has no profile yet.
  *   npm run seed -- --admin-only → only creates/updates the admin account.
  *
@@ -24,14 +24,17 @@ import { readingTime } from "../src/lib/utils";
 const adminOnly = process.argv.includes("--admin-only");
 
 async function seedAdmin() {
-  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const username = process.env.ADMIN_USERNAME?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD ?? "";
-  if (!email || password.length < 12) {
-    throw new Error("Set ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters before seeding.");
+  if (!username || password.length < 12) {
+    throw new Error("Set ADMIN_USERNAME and an ADMIN_PASSWORD of at least 12 characters before seeding.");
   }
   const passwordHash = await bcrypt.hash(password, 12);
-  await Admin.findOneAndUpdate({ email }, { email, passwordHash }, { upsert: true });
-  console.log(`✓ Admin account ready: ${email}`);
+  // A single existing admin is updated in place, so changing the username never leaves the old login working.
+  const existing = await Admin.find().select("_id").limit(2).lean();
+  const filter = existing.length === 1 ? { _id: existing[0]._id } : { username };
+  await Admin.findOneAndUpdate(filter, { username, passwordHash }, { upsert: true });
+  console.log(`✓ Admin account ready: ${username}`);
 }
 
 const P = (s: string) => `[${s}]`;

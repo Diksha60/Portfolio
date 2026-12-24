@@ -9,7 +9,8 @@ import { absoluteUrl } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { Img } from "@/components/ui/Img";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { toneFor } from "@/constants/tones";
 import { PostMeta } from "@/components/blog/PostMeta";
 import { PostRow } from "@/components/blog/PostList";
 import { TableOfContents } from "@/components/blog/TableOfContents";
@@ -86,29 +87,29 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   ];
 
   return (
-    <article>
+    <article data-tone={toneFor(post.category?.name)}>
       <JsonLd graph={[blogPostingJsonLd(post, profile), breadcrumbJsonLd(crumbs)]} />
-      <Container className="pt-10 md:pt-14">
-        <Breadcrumbs items={crumbs} />
-        <header className="mt-10 grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-9 md:col-start-4">
-            <PostMeta post={post} />
-            <h1 className="mt-6 font-display text-display-lg font-normal text-ink">{post.title}</h1>
-            <p className="mt-6 max-w-[50ch] text-xl leading-snug text-ink-soft">{post.excerpt}</p>
-            <p className="mt-8 flex items-center gap-3 text-sm text-muted">
-              <span aria-hidden className="h-px w-8 bg-rule-strong" />
-              By{" "}
-              <Link href="/about" rel="author" className="link-underline text-ink">
+      <PageHeader
+        tone={toneFor(post.category?.name)}
+        crumbs={crumbs}
+        title={post.title}
+        intro={
+          <>
+            <p>{post.excerpt}</p>
+            <p className="mt-6 text-base">
+              Written by{" "}
+              <Link href="/about" rel="author" className="font-medium text-ink underline decoration-tone decoration-2 underline-offset-4">
                 {profile.name}
               </Link>
             </p>
-          </div>
-        </header>
-      </Container>
+            <PostMeta post={post} className="mt-4" />
+          </>
+        }
+      />
 
       {post.cover?.url ? (
-        <div className="mx-auto mt-12 max-w-[1600px] px-3 sm:px-5 md:mt-16">
-          <div className="relative aspect-[2/1] overflow-hidden border border-rule bg-surface">
+        <div className="mx-auto mt-8 max-w-[1600px] px-3 sm:px-5 md:mt-10">
+          <div className="relative aspect-[2/1] overflow-hidden rounded-3xl bg-surface">
             <Img src={post.cover.url} alt={post.cover.alt || ""} fill preload sizes="100vw" className="object-cover" />
           </div>
         </div>
@@ -120,7 +121,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             <div className="space-y-10 md:sticky md:top-24">
               {toc.length ? (
                 <details className="group border-y border-rule py-4 md:hidden">
-                  <summary className="eyebrow cursor-pointer list-none">Contents ↓</summary>
+                  <summary className="eyebrow cursor-pointer ">In this article</summary>
                   <div className="mt-4">
                     <TableOfContents items={toc} />
                   </div>
@@ -140,7 +141,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             {post.tags.length ? (
               <ul className="mt-14 flex flex-wrap gap-2" aria-label="Tags">
                 {post.tags.map((t) => (
-                  <li key={t} className="rounded-full border border-rule px-3 py-1 font-mono text-xs text-muted">
+                  <li key={t} className="rounded-full bg-tone-tint px-3 py-1 text-sm text-tone">
                     #{t}
                   </li>
                 ))}
@@ -161,9 +162,9 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               <div>
                 <p className="eyebrow">Written by</p>
                 <p className="mt-2 font-display text-xl text-ink">{profile.name}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{profile.intro}</p>
-                <Link href="/about" className="link-underline mt-3 inline-block text-sm text-ink hover:text-accent">
-                  More about me →
+                <p className="mt-1 text-base leading-relaxed text-muted">{profile.intro}</p>
+                <Link href="/about" className="link-underline mt-3 inline-block text-sm text-ink hover:text-tone">
+                  More about me
                 </Link>
               </div>
             </section>
@@ -175,8 +176,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <nav aria-label="More articles" className="mt-20 grid border-y border-rule md:grid-cols-2">
             {older ? (
               <Link href={`/blog/${older.slug}`} rel="prev" className="group py-8 md:border-r md:border-rule md:pr-8">
-                <span className="eyebrow">← Previous</span>
-                <span className="mt-3 block font-display text-2xl text-ink group-hover:text-accent">{older.title}</span>
+                <span className="eyebrow">Previous article</span>
+                <span className="mt-3 block font-display text-2xl text-ink group-hover:text-tone">{older.title}</span>
               </Link>
             ) : (
               <span />
@@ -187,8 +188,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 rel="next"
                 className="group border-t border-rule py-8 md:border-t-0 md:pl-8 md:text-right"
               >
-                <span className="eyebrow">Next →</span>
-                <span className="mt-3 block font-display text-2xl text-ink group-hover:text-accent">{newer.title}</span>
+                <span className="eyebrow">Next article</span>
+                <span className="mt-3 block font-display text-2xl text-ink group-hover:text-tone">{newer.title}</span>
               </Link>
             ) : null}
           </nav>
@@ -196,10 +197,10 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
         {related.length ? (
           <section aria-labelledby="related-title" className="mt-20 grid gap-8 md:grid-cols-12">
-            <h2 id="related-title" className="eyebrow pt-1 md:col-span-3">
-              Related reading
+            <h2 id="related-title" className="font-display text-display-sm text-ink md:col-span-3">
+              You might also like
             </h2>
-            <div className="grid gap-8 md:col-span-9 md:grid-cols-3">
+            <div className="grid gap-8 *:pt-0 md:col-span-9 md:grid-cols-3">
               {related.map((p) => (
                 <PostRow key={p.id} post={p} />
               ))}

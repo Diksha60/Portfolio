@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, getPublishedProjectSlugs, getRelatedProjects } from "@/services/projects";
+import {
+  getProjectBySlug,
+  getPublishedProjectSlugs,
+  getRelatedProjects,
+} from "@/services/projects";
 import { getProfile } from "@/services/profile";
 import { buildMetadata, breadcrumbJsonLd, projectJsonLd } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
@@ -10,7 +15,8 @@ import { TechList } from "@/components/ui/Tag";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { toneFor } from "@/constants/tones";
 import { Prose } from "@/components/blog/Prose";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
 
@@ -21,7 +27,9 @@ export async function generateStaticParams() {
   return slugs.length ? slugs.map(({ slug }) => ({ slug })) : [{ slug: PLACEHOLDER_SLUG }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project not found", robots: { index: false } };
@@ -35,14 +43,15 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   });
 }
 
-function Block({ label, source, index }: { label: string; source: string; index: number }) {
+function Block({ label, source }: { label: string; source: string }) {
   if (!source.trim()) return null;
   return (
-    <Reveal as="section" className="grid gap-4 border-t border-rule py-12 md:grid-cols-12 md:gap-8 md:py-16">
-      <h2 className="eyebrow pt-1.5 md:col-span-3">
-        <span className="text-accent">{String(index).padStart(2, "0")}</span> — {label}
-      </h2>
-      <Prose source={source} className="md:col-span-7" />
+    <Reveal
+      as="section"
+      className="border-rule grid gap-4 border-t py-12 md:grid-cols-12 md:gap-8 md:py-16"
+    >
+      <h2 className="font-display text-display-sm text-ink md:col-span-4">{label}</h2>
+      <Prose source={source} className="md:col-span-8" />
     </Reveal>
   );
 }
@@ -77,20 +86,15 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   ].filter((b) => b.source.trim());
 
   return (
-    <article>
+    <article data-tone={toneFor(project.category)}>
       <JsonLd graph={[projectJsonLd(project, profile), breadcrumbJsonLd(crumbs)]} />
-      <Container className="pt-10 md:pt-14">
-        <Breadcrumbs items={crumbs} />
-        <header className="mt-10 grid gap-10 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-9">
-            <p className="eyebrow">
-              <span className="text-accent">Case study</span>
-              {project.category ? ` — ${project.category}` : null}
-            </p>
-            <h1 className="mt-6 font-display text-display-lg font-normal text-ink">{project.title}</h1>
-            <p className="mt-8 max-w-[44ch] text-xl leading-snug text-ink-soft md:text-2xl">{project.summary}</p>
-          </div>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-end text-sm md:col-span-3 md:grid-cols-1 md:border-l md:border-rule md:pl-8">
+      <PageHeader
+        tone={toneFor(project.category)}
+        crumbs={crumbs}
+        title={project.title}
+        intro={project.summary}
+        aside={
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 text-base md:grid-cols-1">
             {project.year ? (
               <div>
                 <dt className="eyebrow mb-1">Year</dt>
@@ -107,58 +111,75 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <div className="col-span-2 md:col-span-1">
                 <dt className="eyebrow mb-1">Links</dt>
                 <dd className="flex flex-wrap gap-x-5 gap-y-1">
-                  {project.liveUrl ? <ArrowLink href={project.liveUrl}>Live website</ArrowLink> : null}
-                  {project.repoUrl ? <ArrowLink href={project.repoUrl}>Source code</ArrowLink> : null}
+                  {project.liveUrl ? (
+                    <ArrowLink href={project.liveUrl}>Live website</ArrowLink>
+                  ) : null}
+                  {project.repoUrl ? (
+                    <ArrowLink href={project.repoUrl}>Source code</ArrowLink>
+                  ) : null}
                 </dd>
               </div>
             ) : null}
           </dl>
-        </header>
-      </Container>
+        }
+      />
 
       {hero?.url ? (
-        <div className="mx-auto mt-14 max-w-[1600px] px-3 sm:px-5 md:mt-20">
-          <div className="relative aspect-[16/9] overflow-hidden border border-rule bg-surface">
-            <Img src={hero.url} alt={hero.alt || project.title} fill preload sizes="100vw" className="object-cover" />
+        <div className="mx-auto mt-8 max-w-[1600px] px-3 sm:px-5 md:mt-10">
+          <div className="bg-surface relative aspect-[16/9] overflow-hidden rounded-3xl">
+            <Img
+              src={hero.url}
+              alt={hero.alt || project.title}
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       ) : null}
 
       <Container className="mt-16 md:mt-24">
         {project.technologies.length ? (
-          <section className="grid gap-4 border-t border-rule py-10 md:grid-cols-12 md:gap-8">
-            <h2 className="eyebrow pt-1 md:col-span-3">Stack</h2>
-            <TechList items={project.technologies} className="text-sm md:col-span-9" />
+          <section className="grid gap-4 pb-10 md:grid-cols-12 md:gap-8 md:pb-14">
+            <h2 className="font-display text-display-sm text-ink md:col-span-4">Built with</h2>
+            <TechList items={project.technologies} className="content-center md:col-span-8" />
           </section>
         ) : null}
 
-        {blocks.slice(0, 3).map((b, i) => (
-          <Block key={b.label} label={b.label} source={b.source} index={i + 1} />
+        {blocks.slice(0, 3).map((b) => (
+          <Block key={b.label} label={b.label} source={b.source} />
         ))}
 
         {project.features.length ? (
-          <Reveal as="section" className="grid gap-4 border-t border-rule py-12 md:grid-cols-12 md:gap-8 md:py-16">
-            <h2 className="eyebrow pt-1.5 md:col-span-3">Key features</h2>
-            <ol className="grid gap-x-10 gap-y-6 sm:grid-cols-2 md:col-span-9">
+          <Reveal
+            as="section"
+            className="border-rule grid gap-4 border-t py-12 md:grid-cols-12 md:gap-8 md:py-16"
+          >
+            <h2 className="font-display text-display-sm text-ink md:col-span-4">Key features</h2>
+            <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 md:col-span-8">
               {project.features.map((f, i) => (
-                <li key={`${f}-${i}`} className="flex gap-4 border-t border-rule pt-4">
-                  <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <li key={`${f}-${i}`} className="flex gap-3">
+                  <Check aria-hidden className="text-tone mt-1 size-4 shrink-0" />
                   <span className="text-ink-soft">{f}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </Reveal>
         ) : null}
 
-        {blocks.slice(3).map((b, i) => (
-          <Block key={b.label} label={b.label} source={b.source} index={i + 4} />
+        {blocks.slice(3).map((b) => (
+          <Block key={b.label} label={b.label} source={b.source} />
         ))}
       </Container>
 
       {project.gallery.length ? (
         <section aria-labelledby="gallery-title" className="mt-10">
           <Container>
-            <h2 id="gallery-title" className="eyebrow border-t border-rule pt-12">
+            <h2
+              id="gallery-title"
+              className="border-rule font-display text-display-sm text-ink border-t pt-12"
+            >
               Gallery
             </h2>
           </Container>
@@ -166,9 +187,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             {project.gallery.map((g, i) => (
               <figure
                 key={`${g.url}-${i}`}
-                className={i % 3 === 0 || (i % 3 === 1 && i === project.gallery.length - 1) ? "md:col-span-2" : undefined}
+                className={
+                  i % 3 === 0 || (i % 3 === 1 && i === project.gallery.length - 1)
+                    ? "md:col-span-2"
+                    : undefined
+                }
               >
-                <div className="relative aspect-[16/10] overflow-hidden border border-rule bg-surface">
+                <div className="bg-surface relative aspect-[16/10] overflow-hidden rounded-3xl">
                   <Img
                     src={g.url}
                     alt={g.alt || `${project.title} screenshot ${i + 1}`}
@@ -178,9 +203,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   />
                 </div>
                 {g.caption ? (
-                  <figcaption className="mt-3 font-mono text-xs text-muted">
-                    <span className="text-accent">Fig. {i + 1}</span> — {g.caption}
-                  </figcaption>
+                  <figcaption className="text-muted mt-3 text-sm">{g.caption}</figcaption>
                 ) : null}
               </figure>
             ))}
@@ -200,7 +223,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <ProjectIndex projects={related} />
           </section>
         ) : (
-          <Link href="/projects" className="font-mono text-sm text-muted hover:text-ink">
+          <Link href="/projects" className="text-muted hover:text-ink text-base">
             ← Back to all projects
           </Link>
         )}

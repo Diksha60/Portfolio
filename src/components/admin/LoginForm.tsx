@@ -16,7 +16,7 @@ export function LoginForm({ next }: { next: string }) {
           {state.message}
         </p>
       ) : null}
-      <TextField label="Email" name="email" type="email" autoComplete="username" required defaultValue={state.values?.email} />
+      <TextField label="Username" name="username" autoCapitalize="none" spellCheck={false} autoComplete="username" required defaultValue={state.values?.username} />
       <TextField label="Password" name="password" type="password" autoComplete="current-password" required />
       <input type="hidden" name="next" value={next} />
       <Button type="submit" size="lg" className="w-full" disabled={pending}>

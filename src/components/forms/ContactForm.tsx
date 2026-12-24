@@ -28,11 +28,11 @@ export function ContactForm() {
 
   if (state.ok) {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="border-t border-ink pt-10 outline-none">
-        <span className="grid size-12 place-items-center rounded-full bg-accent text-on-accent">
+      <div ref={statusRef} tabIndex={-1} role="status" className="py-6 outline-none">
+        <span className="grid size-12 place-items-center rounded-full bg-leaf text-paper">
           <Check aria-hidden className="size-5" />
         </span>
-        <p className="mt-6 font-display text-display-sm text-ink">Message received.</p>
+        <p className="mt-6 font-display text-display-sm text-ink">Got it, thank you!</p>
         <p className="mt-3 max-w-[44ch] text-muted">{state.message}</p>
       </div>
     );
@@ -48,14 +48,14 @@ export function ContactForm() {
           ref={statusRef}
           tabIndex={-1}
           role="alert"
-          className="border-l-2 border-accent bg-accent-soft/50 px-4 py-3 text-sm text-ink outline-none sm:col-span-2"
+          className="rounded-xl border border-danger bg-paper px-4 py-3 text-sm text-ink outline-none sm:col-span-2"
         >
           {state.message}
         </div>
       ) : null}
-      <TextField label="Name" name="name" autoComplete="name" required maxLength={100} defaultValue={v.name} error={e.name} />
+      <TextField label="Your name" name="name" autoComplete="name" required maxLength={100} defaultValue={v.name} error={e.name} />
       <TextField
-        label="Email"
+        label="Your email"
         name="email"
         type="email"
         autoComplete="email"
@@ -65,7 +65,7 @@ export function ContactForm() {
         error={e.email}
       />
       <TextField
-        label="Subject"
+        label="What's it about?"
         name="subject"
         required
         maxLength={150}
@@ -75,7 +75,7 @@ export function ContactForm() {
         placeholder="e.g. Rebuilding our booking flow"
       />
       <TextArea
-        label="Message"
+        label="Your message"
         name="message"
         required
         rows={7}
@@ -91,7 +91,7 @@ export function ContactForm() {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted">Your details are only used to reply to you.</p>
+        <p className="text-sm text-muted">Your details are only used to reply to you.</p>
         <Button type="submit" size="lg" disabled={pending} className="group">
           {pending ? (
             <>

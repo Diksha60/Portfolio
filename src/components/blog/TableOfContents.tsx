@@ -26,7 +26,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   if (!items.length) return null;
   return (
     <nav aria-label="Table of contents">
-      <p className="eyebrow mb-4">Contents</p>
+      <p className="eyebrow mb-4">In this article</p>
       <ol className="space-y-2 border-l border-rule text-sm">
         {items.map((item) => (
           <li key={item.id} className={item.depth === 3 ? "pl-7" : "pl-4"}>
@@ -36,7 +36,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
               className={cn(
                 "-ml-px block border-l py-0.5 pl-3 -translate-x-4 transition-colors",
                 item.depth === 3 && "-translate-x-7",
-                active === item.id ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink",
+                active === item.id ? "border-tone font-medium text-tone" : "border-transparent text-muted hover:text-ink",
               )}
             >
               {item.text}

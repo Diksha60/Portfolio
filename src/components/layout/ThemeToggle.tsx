@@ -2,35 +2,20 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { isDarkTheme, setTheme, subscribeTheme } from "@/lib/theme";
 
-function subscribe(cb: () => void) {
-  const obs = new MutationObserver(cb);
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  return () => obs.disconnect();
-}
-const getSnapshot = () => document.documentElement.classList.contains("dark");
 const getServerSnapshot = () => false;
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  function toggle() {
-    const next = !isDark;
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {
-      /* storage unavailable — theme still applies for this visit */
-    }
-  }
+  const isDark = useSyncExternalStore(subscribeTheme, isDarkTheme, getServerSnapshot);
 
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       className={
-        "group relative grid size-9 place-items-center rounded-full text-ink transition-colors hover:bg-surface " +
+        "group relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface " +
         (className ?? "")
       }
     >

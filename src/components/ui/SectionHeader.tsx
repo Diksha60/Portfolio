@@ -1,46 +1,29 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Editorial section opener: a numbered margin note on the left rail,
- * the heading set in the wide column. Collapses to a stack on mobile.
- */
+/** Section opener: a heading, an optional plain-spoken line under it, and a link on the right. */
 export function SectionHeader({
-  index,
-  label,
   title,
+  intro,
   aside,
-  as: Heading = "h2",
   className,
   id,
 }: {
-  index?: string;
-  label: string;
   title: ReactNode;
+  intro?: ReactNode;
   aside?: ReactNode;
-  as?: "h1" | "h2";
   className?: string;
   id?: string;
 }) {
   return (
-    <header className={cn("grid gap-5 md:grid-cols-12 md:gap-8", className)}>
-      <p className="eyebrow pt-2 md:col-span-3">
-        {index ? <span className="text-accent">§{index}</span> : null}
-        {index ? " — " : null}
-        {label}
-      </p>
-      <div className="flex flex-col gap-6 md:col-span-9 lg:flex-row lg:items-end lg:justify-between">
-        <Heading
-          id={id}
-          className={cn(
-            "max-w-[18ch] font-display font-normal text-ink",
-            Heading === "h1" ? "text-display-lg" : "text-display-md",
-          )}
-        >
+    <header className={cn("flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-8", className)}>
+      <div>
+        <h2 id={id} className="font-display text-display-md font-normal text-ink">
           {title}
-        </Heading>
-        {aside ? <div className="shrink-0">{aside}</div> : null}
+        </h2>
+        {intro ? <p className="mt-3 max-w-[52ch] text-lg text-muted">{intro}</p> : null}
       </div>
+      {aside ? <div className="shrink-0">{aside}</div> : null}
     </header>
   );
 }
