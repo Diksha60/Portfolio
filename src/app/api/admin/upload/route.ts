@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import { put } from "@vercel/blob";
+import { env } from "@/config/env";
 import { requireAdmin } from "@/lib/auth";
 import { AppError } from "@/lib/errors";
 
@@ -42,11 +43,11 @@ export async function POST(request: NextRequest) {
     const base = (form.get("folder") === "blog" ? "blog" : "uploads") + "/";
     const name = `${base}${randomUUID()}.${ext}`;
 
-    if (process.env.BLOB_READ_WRITE_TOKEN) {
+    if (env.BLOB_READ_WRITE_TOKEN) {
       const blob = await put(name, file, { access: "public", contentType: file.type });
       return NextResponse.json({ url: blob.url });
     }
-    if (process.env.NODE_ENV === "production") {
+    if (env.NODE_ENV === "production") {
       throw new AppError("Uploads need BLOB_READ_WRITE_TOKEN. Add Vercel Blob storage to the project.", 501);
     }
     // Local development fallback.

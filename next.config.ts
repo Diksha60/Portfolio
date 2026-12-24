@@ -1,8 +1,5 @@
 import type { NextConfig } from "next";
-
-const isIndexable =
-  process.env.VERCEL_ENV === "production" ||
-  (!process.env.VERCEL_ENV && process.env.ALLOW_INDEXING === "true");
+import { IS_INDEXABLE } from "./src/config/indexing";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -42,7 +39,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
-    if (!isIndexable) {
+    if (!IS_INDEXABLE) {
       rules.push({
         source: "/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

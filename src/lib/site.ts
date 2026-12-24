@@ -1,15 +1,11 @@
 /**
  * Site-wide constants. The production URL is the single source of truth for
- * canonical URLs, sitemap entries, and Open Graph URLs.
+ * canonical URLs, sitemap entries, and Open Graph URLs. Client components import
+ * this file, so it reads the inlined public variable and not the server-only `env`.
  */
 const rawUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const SITE_URL = rawUrl.replace(/\/+$/, "");
-
-/** True only on the primary production deployment. Everything else is noindex. */
-export const IS_INDEXABLE =
-  process.env.VERCEL_ENV === "production" ||
-  (!process.env.VERCEL_ENV && process.env.ALLOW_INDEXING === "true");
 
 export function absoluteUrl(path = "/"): string {
   if (/^https?:\/\//.test(path)) return path;

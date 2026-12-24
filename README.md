@@ -35,6 +35,24 @@ npm run dev                         # http://localhost:3000  ·  admin at /admin
 | `BLOB_READ_WRITE_TOKEN` | for uploads in production | Set automatically when you add Vercel Blob storage |
 | `ALLOW_INDEXING` | only off-Vercel | Set `true` on the production host if not deploying to Vercel |
 
+Variables are validated in `src/config/env.schema.ts`. If one is missing or malformed, the build fails with a list of what to fix. A server started with bad values logs the same list and answers every request with a 500. To add a variable:
+
+1. Add it to `.env.example` (with a comment, never a real value) and to your own `.env.local`.
+2. Add its rule to `serverEnvSchema`.
+3. Read it as `env.NAME` from `@/config/env`. That module is server-only, so secrets can't reach the browser.
+
+### Fetching data
+
+| Where | Use |
+| --- | --- |
+| Server components | `src/services/*` (direct database access, cached) |
+| Forms and mutations | `src/actions/*` (server actions) |
+| Browser calls to `/api` | `src/lib/api/*`, built on the shared axios client in `client.ts` |
+
+### Workflow
+
+Work on a branch (`feat/…`, `fix/…`) and open a pull request into `main`. GitHub Actions runs lint, type-check and a production build against a temporary database.
+
 ---
 
 ## Deploying to Vercel with a `.com.np` domain
@@ -78,7 +96,9 @@ src/
     sitemap.ts robots.ts opengraph-image.tsx icon.svg not-found.tsx
   actions/                 server actions (contact + admin/*), each re-checks the session
   components/              layout · sections · projects · blog · forms · admin · ui · seo
-  lib/                     db, auth/session, rate-limit, markdown, seo (metadata + JSON-LD), validations (Zod)
+  config/                  validated environment variables, indexing rule
+  instrumentation.ts       checks the environment at server startup
+  lib/                     api (axios client), db, auth/session, rate-limit, markdown, seo (metadata + JSON-LD), validations (Zod)
   models/                  Mongoose schemas (Admin, Profile, Project, Experience, Blog, Category,
                            ContactMessage, Skill, Education, Certification, RateLimit)
   services/                data access. Public readers use `use cache` + tags; admin readers are uncached

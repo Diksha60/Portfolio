@@ -5,13 +5,14 @@ import { isValidObjectId } from "mongoose";
 import { connectDB } from "./db";
 import { AppError } from "./errors";
 import { SESSION_COOKIE, SESSION_TTL_SECONDS, signSession, verifySession } from "./session";
+import { env } from "@/config/env";
 import { Admin } from "@/models/Admin";
 
 export async function createSessionCookie(adminId: string): Promise<void> {
   const token = await signSession(adminId);
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: env.NODE_ENV === "production",
     sameSite: "strict",
     path: "/",
     maxAge: SESSION_TTL_SECONDS,

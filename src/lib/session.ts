@@ -1,8 +1,6 @@
-/**
- * Session token helpers. Kept free of `server-only`/Node APIs so both the
- * proxy (request gate) and server code can import it.
- */
+/** Session token helpers, shared by the proxy (request gate) and server code. */
 import { SignJWT, jwtVerify } from "jose";
+import { env } from "@/config/env";
 
 export const SESSION_COOKIE = "admin_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 hours
@@ -10,11 +8,7 @@ export const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 hours
 export type SessionPayload = { sub: string };
 
 function secretKey(): Uint8Array {
-  const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 32) {
-    throw new Error("AUTH_SECRET must be set to a random string of at least 32 characters.");
-  }
-  return new TextEncoder().encode(secret);
+  return new TextEncoder().encode(env.AUTH_SECRET);
 }
 
 export async function signSession(adminId: string): Promise<string> {
